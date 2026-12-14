@@ -1,0 +1,4 @@
+-keep class com.syncfusion.** { *; }
+-dontwarn com.syncfusion.**
+-keep class io.flutter.** { *; }
+-dontwarn io.flutter.**
