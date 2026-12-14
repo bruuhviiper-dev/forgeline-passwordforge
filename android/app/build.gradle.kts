@@ -64,6 +64,15 @@ android {
             useLegacyPackaging = false
         }
     }
+
+    // Workaround: Flutter Gradle plugin doesn't properly register its jniLibs
+    // directory with AGP 8.11.1 mergeReleaseNativeLibs task.
+    // Explicitly include libapp.so from Flutter's intermediates output.
+    sourceSets {
+        getByName("main") {
+            jniLibs.srcDir(layout.buildDirectory.dir("intermediates/flutter/release/jniLibs"))
+        }
+    }
 }
 
 kotlin {
@@ -74,6 +83,16 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+// Ensure mergeReleaseNativeLibs runs after Flutter compiles libapp.so
+afterEvaluate {
+    tasks.matching { it.name == "mergeReleaseNativeLibs" }.configureEach {
+        dependsOn(tasks.matching { it.name.startsWith("compileFlutterBuildRelease") })
+    }
+    tasks.matching { it.name == "bundleRelease" }.configureEach {
+        dependsOn(tasks.matching { it.name.startsWith("compileFlutterBuildRelease") })
+    }
 }
 
 dependencies {
