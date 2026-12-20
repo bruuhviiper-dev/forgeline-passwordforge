@@ -5,11 +5,6 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// Redirect build output to E: to avoid filling C: drive
-// Must be set BEFORE android{} and flutter{} so the Flutter plugin
-// registers jniLibs at the correct path for mergeReleaseNativeLibs
-layout.buildDirectory.set(file("E:/forgeline-builds/passwordforge"))
-
 val keyPropertiesFile = rootProject.file("key.properties")
 val keyProperties = Properties()
 if (keyPropertiesFile.exists()) {
